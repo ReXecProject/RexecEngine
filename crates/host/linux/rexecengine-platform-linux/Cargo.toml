@@ -1,0 +1,11 @@
+[package]
+name = "rexecengine-platform-linux"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Linux platform services for RexecEngine's boot layer: CLOCK_MONOTONIC, nice levels, timer slack."
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"

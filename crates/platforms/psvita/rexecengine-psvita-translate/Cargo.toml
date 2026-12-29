@@ -1,0 +1,15 @@
+[package]
+name = "rexecengine-psvita-translate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Native recompilation pipeline: decrypted guest ELF + modules -> generated Rust workspace. See docs/native-layer.md."
+
+[dependencies]
+rexecengine-psvita-analyze.workspace = true
+rexecengine-psvita-boot.workspace = true
+rexecengine-psvita-codegen.workspace = true
+rexecengine-core.workspace = true
+rexecengine-psvita-loader.workspace = true
+rexecengine-psvita-native.workspace = true

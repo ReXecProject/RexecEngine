@@ -1,0 +1,11 @@
+[package]
+name = "rexecengine-psvita-analyze"
+description = "Function discovery for recompiled PS Vita executables: recursive descent over ARM and Thumb-2 code"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+rexecengine-psvita-loader = { path = "../rexecengine-psvita-loader" }

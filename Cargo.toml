@@ -1,0 +1,104 @@
+[workspace]
+resolver = "3"
+members = [
+    # Common static translation & runtime infrastructure
+    "crates/rexecengine-target",
+    "crates/rexecengine-core",
+    "crates/rexecengine-platform",
+    "crates/rexecengine-audio",
+    "crates/rexecengine-video",
+    "crates/rexecengine-input-core",
+    "crates/rexecengine-input",
+    "crates/rexecengine-gpu",
+    "crates/rexecengine-engine",
+    "crates/rexecengine-sound",
+    "crates/rexecengine-debug",
+    "crates/rexecengine-cli",
+    "crates/rexecengine-ui",
+
+    # Target console platforms (add future targets like crates/platforms/ps2 here)
+    "crates/platforms/psvita/rexecengine-psvita",
+    "crates/platforms/psvita/rexecengine-psvita-loader",
+    "crates/platforms/psvita/rexecengine-psvita-analyze",
+    "crates/platforms/psvita/rexecengine-psvita-rt",
+    "crates/platforms/psvita/rexecengine-psvita-codegen",
+    "crates/platforms/psvita/rexecengine-psvita-native",
+    "crates/platforms/psvita/rexecengine-psvita-boot",
+    "crates/platforms/psvita/rexecengine-psvita-translate",
+
+    # Host OS backends
+    "crates/host/linux/rexecengine-vulkan",
+    "crates/host/linux/rexecengine-platform-linux",
+    "crates/host/linux/rexecengine-video-linux",
+    "crates/host/linux/rexecengine-audio-linux",
+    "crates/host/linux/rexecengine-input-linux",
+    "crates/host/macos/rexecengine-platform-macos",
+    "crates/host/macos/rexecengine-video-macos",
+    "crates/host/macos/rexecengine-audio-macos",
+    "crates/host/macos/rexecengine-input-macos",
+    "crates/host/windows/rexecengine-platform-windows",
+    "crates/host/windows/rexecengine-video-windows",
+    "crates/host/windows/rexecengine-audio-windows",
+    "crates/host/windows/rexecengine-input-windows",
+]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.88"
+license = "AGPL-3.0-only"
+authors = ["RexecEngine contributors"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+toml = "0.8"
+thiserror = "2"
+slint = "1"
+slint-build = "1"
+flate2 = "1"
+sha2 = "0.10"
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
+softbuffer = { version = "0.4.8", default-features = false }
+
+# Common crates
+rexecengine-target = { path = "crates/rexecengine-target" }
+rexecengine-core = { path = "crates/rexecengine-core" }
+rexecengine-platform = { path = "crates/rexecengine-platform" }
+rexecengine-audio = { path = "crates/rexecengine-audio" }
+rexecengine-video = { path = "crates/rexecengine-video" }
+rexecengine-input = { path = "crates/rexecengine-input" }
+rexecengine-input-core = { path = "crates/rexecengine-input-core" }
+rexecengine-gpu = { path = "crates/rexecengine-gpu" }
+rexecengine-engine = { path = "crates/rexecengine-engine" }
+rexecengine-sound = { path = "crates/rexecengine-sound" }
+rexecengine-debug = { path = "crates/rexecengine-debug" }
+
+# PlayStation Vita platform crates
+rexecengine-psvita = { path = "crates/platforms/psvita/rexecengine-psvita" }
+rexecengine-psvita-loader = { path = "crates/platforms/psvita/rexecengine-psvita-loader" }
+rexecengine-psvita-analyze = { path = "crates/platforms/psvita/rexecengine-psvita-analyze" }
+rexecengine-psvita-rt = { path = "crates/platforms/psvita/rexecengine-psvita-rt" }
+rexecengine-psvita-codegen = { path = "crates/platforms/psvita/rexecengine-psvita-codegen" }
+rexecengine-psvita-native = { path = "crates/platforms/psvita/rexecengine-psvita-native", default-features = false }
+rexecengine-psvita-boot = { path = "crates/platforms/psvita/rexecengine-psvita-boot" }
+rexecengine-psvita-translate = { path = "crates/platforms/psvita/rexecengine-psvita-translate" }
+
+# Host OS backend crates
+rexecengine-vulkan = { path = "crates/host/linux/rexecengine-vulkan" }
+rexecengine-platform-linux = { path = "crates/host/linux/rexecengine-platform-linux" }
+rexecengine-video-linux = { path = "crates/host/linux/rexecengine-video-linux" }
+rexecengine-audio-linux = { path = "crates/host/linux/rexecengine-audio-linux" }
+rexecengine-input-linux = { path = "crates/host/linux/rexecengine-input-linux" }
+rexecengine-platform-macos = { path = "crates/host/macos/rexecengine-platform-macos" }
+rexecengine-video-macos = { path = "crates/host/macos/rexecengine-video-macos" }
+rexecengine-audio-macos = { path = "crates/host/macos/rexecengine-audio-macos" }
+rexecengine-input-macos = { path = "crates/host/macos/rexecengine-input-macos" }
+rexecengine-platform-windows = { path = "crates/host/windows/rexecengine-platform-windows" }
+rexecengine-video-windows = { path = "crates/host/windows/rexecengine-video-windows" }
+rexecengine-audio-windows = { path = "crates/host/windows/rexecengine-audio-windows" }
+rexecengine-input-windows = { path = "crates/host/windows/rexecengine-input-windows" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 16
+strip = "debuginfo"

@@ -1,0 +1,18 @@
+[package]
+name = "rexecengine-psvita"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PlayStation Vita target platform facade for RexecEngine, implementing rexecengine-target and grouping all PS Vita crates."
+
+[dependencies]
+rexecengine-target.workspace = true
+rexecengine-psvita-loader.workspace = true
+rexecengine-psvita-analyze.workspace = true
+rexecengine-psvita-rt.workspace = true
+rexecengine-psvita-codegen.workspace = true
+rexecengine-psvita-native.workspace = true
+rexecengine-psvita-boot.workspace = true
+rexecengine-psvita-translate.workspace = true

@@ -1,0 +1,83 @@
+//! The GPU renderer of the operating system RexecEngine runs on, behind one API, so the game window
+//! needs no per-OS code:
+//!
+//! | OS      | Backend                                 |
+//! | ------- | --------------------------------------- |
+//! | macOS   | `rexecengine-vulkan` (KosmicKrisp) (`crates/platform/linux`) |
+//! | Linux   | `rexecengine-vulkan` (`crates/platform/linux`) |
+//! | Windows | `rexecengine-vulkan` (`crates/platform/linux`) |
+//! | others  | none: `other.rs`, the software renderer is used |
+//!
+//! Each backend has `Renderer`, `Outcome`, `WindowLayer`, `on_presented`, `present_latency` and
+//! `stay_awake`; [`attach`] makes a `WindowLayer` from any window.
+
+use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
+
+pub use rexecengine_engine::Overlay;
+
+#[cfg(any(target_os = "linux", windows, target_os = "macos"))]
+pub use rexecengine_vulkan::{
+    Outcome, Renderer, WindowLayer, frame_stats, on_presented, present_latency, stay_awake,
+    video_decode_supported,
+};
+pub fn reset_context() {}
+
+#[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
+/// Vulkan video decode is a renderer capability on Linux, Windows, and macOS.
+pub fn video_decode_supported() -> bool {
+    false
+}
+#[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
+mod other;
+#[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
+pub use other::{Outcome, Renderer, WindowLayer, on_presented, present_latency, stay_awake};
+
+/// The last frame's waits in ms, where the backend measures them: for the GPU to finish a frame
+/// in flight, and for a swapchain image.
+pub fn last_waits() -> Option<(f32, f32)> {
+    #[cfg(any(target_os = "linux", windows, target_os = "macos"))]
+    {
+        Some(rexecengine_vulkan::last_waits())
+    }
+    #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
+    {
+        None
+    }
+}
+
+/// Pause/resume taking drawables from the window layer while backgrounded.
+pub fn set_present_paused(paused: bool) {
+    let _ = paused;
+}
+
+/// The name of the GPU API in use, for messages.
+pub const API: &str = if cfg!(any(target_os = "linux", windows, target_os = "macos")) {
+    "Vulkan"
+} else {
+    "none"
+};
+
+/// The name of the active GPU API.
+pub fn api_name() -> &'static str {
+    #[cfg(any(target_os = "linux", windows, target_os = "macos"))]
+    {
+        rexecengine_vulkan::api_name()
+    }
+    #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
+    {
+        API
+    }
+}
+
+/// Whether this platform has a GPU renderer at all.
+pub const AVAILABLE: bool = cfg!(any(target_os = "macos", target_os = "linux", windows));
+
+
+/// Draw into `window`.
+///
+/// # Safety
+/// `window` must outlive the layer; on macOS this must be the main thread.
+pub unsafe fn attach(window: &(impl HasWindowHandle + HasDisplayHandle)) -> Result<WindowLayer, String> {
+    // SAFETY: the caller keeps the window alive.
+    unsafe { WindowLayer::attach(window) }
+}

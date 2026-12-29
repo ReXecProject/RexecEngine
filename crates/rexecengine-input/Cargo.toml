@@ -1,0 +1,20 @@
+[package]
+name = "rexecengine-input"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Gamepad reading for RexecEngine, shared by the game and the launcher."
+
+[dependencies]
+rexecengine-core.workspace = true
+rexecengine-input-core.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+rexecengine-input-macos = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rexecengine-input-linux = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+rexecengine-input-windows = { workspace = true }

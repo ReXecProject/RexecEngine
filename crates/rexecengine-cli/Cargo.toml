@@ -1,0 +1,56 @@
+[package]
+name = "rexecengine-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Headless entry point for RexecEngine: inspect paths, settings and pipeline stages."
+
+[lib]
+name = "rexecengine_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rexecenginectl"
+path = "src/main.rs"
+
+[features]
+default = ["__PROTECT_GAME_REXECENGINE_HYPHEN__"]
+# Link Project DIVA X (PCSB01007) native engine replacements by guest address.
+__PROTECT_GAME_REXECENGINE_HYPHEN__ = ["rexecengine-psvita-native/__PROTECT_GAME_REXECENGINE_HYPHEN__"]
+
+[dependencies]
+rexecengine-target.workspace = true
+rexecengine-psvita.workspace = true
+rexecengine-psvita-native.workspace = true
+rexecengine-core.workspace = true
+rexecengine-psvita-loader.workspace = true
+rexecengine-psvita-analyze.workspace = true
+rexecengine-psvita-codegen.workspace = true
+rexecengine-psvita-rt.workspace = true
+rexecengine-psvita-boot.workspace = true
+rexecengine-psvita-translate.workspace = true
+rexecengine-engine.workspace = true
+rexecengine-gpu.workspace = true
+rexecengine-input.workspace = true
+rexecengine-platform.workspace = true
+serde_json = "1"
+sha2.workspace = true
+toml.workspace = true
+
+winit.workspace = true
+softbuffer.workspace = true
+
+# Assembly SHA-2 wherever a GNU-style assembler is the C compiler (Linux, macOS).
+# MSVC's cl.exe cannot assemble sha2-asm's .S files (D9024/D9027 -> LNK1181), which broke
+# scripts/bundle-windows.ps1 outright.
+[target.'cfg(not(all(windows, target_env = "msvc")))'.dependencies]
+sha2 = { workspace = true, features = ["asm"] }
+
+[target.'cfg(any(windows, target_os = "linux", target_os = "macos"))'.dependencies]
+rexecengine-vulkan.workspace = true
+naga = { version = "31", default-features = false, features = ["wgsl-in", "spv-out"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+winit = { workspace = true, features = ["x11", "wayland", "wayland-dlopen", "wayland-csd-adwaita-notitle"] }
+softbuffer = { workspace = true, features = ["x11", "x11-dlopen", "wayland", "wayland-dlopen"] }

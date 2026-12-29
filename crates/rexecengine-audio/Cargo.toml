@@ -1,0 +1,17 @@
+[package]
+name = "rexecengine-audio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Plays the game's audio ports on the host"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+rexecengine-audio-macos = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rexecengine-audio-linux = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+rexecengine-audio-windows = { workspace = true }

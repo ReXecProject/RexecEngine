@@ -1,0 +1,21 @@
+[package]
+name = "rexecengine-psvita-native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Native replacements for the game engine's own subsystems, linked in place of their recompiled code."
+
+[features]
+default = ["__PROTECT_GAME_REXECENGINE_HYPHEN__"]
+# Export Project DIVA X (PCSB01007) guest-address symbols (`g_<addr>`) for direct calls.
+__PROTECT_GAME_REXECENGINE_HYPHEN__ = []
+
+[dependencies]
+rexecengine-psvita-rt.workspace = true
+rexecengine-audio.workspace = true
+rexecengine-sound.workspace = true
+rexecengine-engine.workspace = true
+zune-jpeg = { version = "0.5", default-features = false, features = ["std"] }
+zune-core = "0.5"

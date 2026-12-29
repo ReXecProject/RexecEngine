@@ -1,0 +1,15 @@
+[package]
+name = "rexecengine-sound"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "The sound layer shared by all titles: SceNgs/SceAudio HLE, HEVAG/pcm DSP, and direct output through rexecengine-audio (ALSA on Linux)."
+
+[dependencies]
+rexecengine-psvita-rt.workspace = true
+rexecengine-audio.workspace = true
+symphonia-core = "0.6.1"
+symphonia-format-ogg = "0.6.1"
+symphonia-codec-vorbis = "0.6.1"

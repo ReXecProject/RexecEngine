@@ -1,0 +1,15 @@
+[package]
+name = "rexecengine-gpu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "The GPU renderer of this operating system, behind one API: Vulkan on Linux, Windows, and macOS (KosmicKrisp)."
+
+[dependencies]
+rexecengine-engine.workspace = true
+raw-window-handle = "0.6"
+
+[target.'cfg(any(target_os = "linux", windows, target_os = "macos"))'.dependencies]
+rexecengine-vulkan.workspace = true

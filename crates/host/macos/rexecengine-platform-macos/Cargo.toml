@@ -1,0 +1,8 @@
+[package]
+name = "rexecengine-platform-macos"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "macOS platform services for RexecEngine's boot layer: mach clock, QoS thread policy, file advice."

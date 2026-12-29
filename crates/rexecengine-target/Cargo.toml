@@ -1,0 +1,12 @@
+[package]
+name = "rexecengine-target"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Generic target-platform and static binary translation abstractions for RexecEngine (PS Vita, future PS2/PSP/etc.)."
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
